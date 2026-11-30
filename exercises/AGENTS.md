@@ -12,5 +12,6 @@ Apply the project-root `AGENTS.md` and these rules to each assignment.
 ## Sources, artifacts, and verification
 
 - Keep the original statements with their assignment. Assemble each LaTeX submission through a `main.tex` in the corresponding directory. Use one editable fragment in `solutions/` per separately answered problem when the assignment has multiple problems. A single report may use its own section structure.
-- Preserve reviewed LaTeX and designated final PDF filenames. Verify draft material before using it. Keep working artifacts under `build/` and update an archived submission as part of a requested revision.
+- Preserve reviewed LaTeX and verify draft material before using it. Keep working artifacts under `build/`.
+- After a successful build and PDF verification, copy the resulting PDF into the corresponding exercise directory as `HW<two-digit exercise number>-<student ID>.pdf`, using ASCII digits, for example `HW01-403131033.pdf`. After each verified rebuild, replace that file with the new output. Keep a single current submission PDF in the exercise directory and preserve the original statements and reference PDFs.
 - Build the affected entry point with the root script. Inspect the rendered cover, references, digit order, Latin identifiers, equations, figures, and page layout. Report the verification actually performed and any open issue that affects the submission.

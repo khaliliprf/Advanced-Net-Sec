@@ -1,0 +1,109 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\AssignmentNumber{۱}
+\DocumentTitle{تمرین شمارۀ ۱ ـ فیش تحقیق مقالۀ \lr{Opossum Attack}}
+\AssignmentDate{}
+\hypersetup{pdftitle={فیش تحقیق تمرین ۱},pdfauthor={محمد خلیلی اصل}}
+
+\newcommand{\Field}[1]{\textbf{#1}\enspace\ignorespaces}
+\newfontfamily\FicheNumberFont[Path=C:/Windows/Fonts/]{arial.ttf}
+\newcommand{\FicheNumber}[1]{\lr{{\FicheNumberFont #1}}}
+\newcommand{\EmailRow}[3]{%
+  \noindent\makebox[.18\linewidth][r]{#1}%
+  \lr{\makebox[.41\linewidth][l]{#2}\makebox[.41\linewidth][l]{#3}}\par
+}
+\newcommand{\ReferenceRow}[3]{%
+  \noindent\makebox[.66\linewidth][r]{#1}%
+  \makebox[.14\linewidth][c]{#2}%
+  \makebox[.20\linewidth][c]{#3}\par
+}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\MakeAssignmentCover
+\hypersetup{pageanchor=true}
+
+\setlength{\parskip}{0.45em}
+\linespread{1.13}\selectfont
+
+{\centering به نام خدا\par\vspace{-4pt}}
+{\Large\bfseries فرم خلاصۀ مقالۀ خوانده‌شده\par}
+\Field{نام و نام خانوادگی} \studentname
+\hfill \Field{شمارۀ دانشجویی} \FicheNumber{۴۰۳۱۳۱۰۳۳}
+
+\smallskip
+{\large\bfseries الف) تجزیه و تحلیل مقاله\par}
+
+\Field{عنوان مقاله} \href{https://www.usenix.org/conference/usenixsecurity26/presentation/merget}{\lr{Opossum Attack: Application Layer Desynchronization using Opportunistic TLS}}
+
+\Field{رویداد و انتشار} سی‌وپنجمین \lr{USENIX Security Symposium}، بالتیمور، ایالات متحده، ۱۲ تا ۱۴ اوت ۲۰۲۶. مقالۀ کامل (\lr{Regular})، انتشار ۲۰۲۶، صفحات ۳۹۹ تا ۴۱۶ (۱۸ صفحه). پروندۀ پیوست با رویۀ ناشر ۱۹ صفحه دارد.
+
+\Field{نویسندگان و وابستگی سازمانی} نویسندۀ اول، \lr{Robert Merget} از \lr{Technology Innovation Institute} است. دیگر نویسندگان به‌ترتیب عبارت‌اند از \lr{Nurullah Erinola}، \lr{Marcel Maehren} و \lr{Lukas Knittel} از \lr{Ruhr University Bochum}، \lr{Sven Hebrok} از \lr{Paderborn University}، \lr{Marcus Brinkmann} از \lr{Ruhr University Bochum}، \lr{Juraj Somorovsky} از \lr{Paderborn University} و \lr{Jörg Schwenk} از \lr{Ruhr University Bochum}.
+
+{\bfseries ایمیل‌های سازمانی\par}
+\noindent\begin{minipage}{\linewidth}
+\setlength{\parskip}{0pt}
+\EmailRow{نویسندۀ اول}{\href{https://www.acsac.org/2024/program/artifacts_competition/comp-acsac24-final11.pdf}{robert.merget@tii.ae}}{}
+\EmailRow{\href{https://informatik.rub.de/nds/people/}{دانشگاه بوخوم}}%
+  {nurullah.erinola@rub.de}{marcel.maehren@rub.de}
+\EmailRow{}{lukas.knittel@rub.de}{marcus.brinkmann@rub.de}
+\EmailRow{}{joerg.schwenk@rub.de}{}
+\EmailRow{\href{https://cs.uni-paderborn.de/syssec/personen}{دانشگاه پادربورن}}%
+  {sven.hebrok@uni-paderborn.de}{juraj.somorovsky@uni-paderborn.de}
+\end{minipage}\par
+
+
+\Field{اهمیت و مسئلۀ پژوهش} در \lr{Implicit TLS}، برقراری کانال قبل از تبادل پیام لایۀ کاربرد آغاز می‌شود. در \lr{Opportunistic TLS}، گفت‌وگو در لایۀ کاربرد پیش از ارتقا به \lr{TLS} شروع می‌شود. در صورت هم‌زیستی دو شیوه، اعتبار \lr{Handshake} لزوماً برداشت یکسان از وضعیت گفت‌وگو را تضمین نمی‌کند. بنابراین، یک پاسخ معتبر در \lr{TLS Record} می‌تواند به درخواست دیگری نسبت داده شود. (بخش‌های ۱ تا ۳)
+
+\Field{کارهای پیشین و تفاوت مقاله} پژوهش \href{https://www.usenix.org/conference/usenixsecurity21/presentation/brinkmann}{\lr{ALPACA}} سردرگمی میان پروتکل‌های متفاوت در لایۀ کاربرد را نشان داد و اعتبارسنجی \lr{ALPN} و \lr{SNI} را بررسی کرد. \href{https://www.usenix.org/conference/usenixsecurity21/presentation/poddebniak}{پژوهش \lr{Poddebniak} و همکاران} خطاهای پیاده‌سازی \lr{STARTTLS} در نرم‌افزارهای ایمیل را مستند کرد. در این مقاله، دو شیوۀ شروع \lr{TLS} برای یک پروتکل لایۀ کاربرد می‌توانند همان شناسۀ \lr{ALPN} را داشته باشند و پس از \lr{Handshake} در وضعیت‌های متفاوت قرار گیرند. منشأ ضعف پایه در رفتار مجاز پروتکل است. (بخش‌های ۳ و ۸)
+
+\Field{روش و نتیجه} از میان ۱۵ پروتکل بررسی‌شده، در هفت مورد فرستندۀ نخستین پیام لایۀ کاربرد پس از \lr{Handshake} میان دو شیوه فرق داشت. در \lr{IMAP}، تطبیق پاسخ‌ها با \lr{Tag} اثر مشاهده‌شده را به یک پیام آغازین محدود کرد. در \lr{HTTP/1.1}، دریافت پاسخ مربوط به منبعی دیگر به‌صورت عملی نشان داده شد. در مطالعۀ اینترنتی، \FicheNumber{۲۰٬۱۲۱} مورد پس از ارتقای \lr{HTTP} به پیام \lr{Handshake} پاسخ دادند. از \FicheNumber{۵٬۸۷۲} نام دامنۀ معتبر استخراج‌شده، \FicheNumber{۲٬۲۶۸} نام از \lr{Implicit TLS} در \lr{HTTPS} نیز پشتیبانی می‌کردند و ۵۳۹ نام شرط سازگاری گواهی را هم داشتند. این عدد برآورد مواجهۀ بالقوه است. (بخش‌های ۳ تا ۶، جدول‌های ۱ و ۲)
+
+\Field{حسن، ضعف و نقد} نقطۀ قوت، پیوند تحلیل پروتکل، آزمایش نرم‌افزار واقعی و سنجش اینترنتی است. پیامد عملی کامل به \lr{HTTP/1.1} محدود بود. در جدول ۳، شمار \lr{Susceptible} برای \lr{FTP} برابر \FicheNumber{۲۱۹٬۲۰۰} و شمار \lr{Implicit} برابر \FicheNumber{۱۱۵٬۷۹۹} است. اگر شمار مواجهه از اشتراک دو گروه پشتیبان \lr{TLS} به دست آمده باشد، انتظار می‌رود از شمار هر گروه کمتر یا برابر باشد. توضیح واحد شمارش و روش تطبیق، تفسیر این نتیجه را دقیق‌تر می‌کرد. (بخش ۶ و جدول ۳)
+
+\Field{کارهای آتی} نویسندگان مهاجرت به \lr{Implicit TLS} را ترجیح می‌دهند و شناسۀ مجزای \lr{ALPN} را نیز مطرح می‌کنند. پیشنهاد من بررسی پیوند شیوۀ آغاز \lr{TLS} و وضعیت لایۀ کاربرد با یک مدل حالت و سنجش هزینۀ سازگاری مهاجرت برای نرم‌افزارهای قدیمی است. (بخش‌های ۷ و ۹)
+
+\newpage
+{\large\bfseries ب) اطلاعات مفید قابل استخراج از مقاله\par}
+
+\Field{چکیدۀ برداشت} صحت رمزنگاری پیام به‌تنهایی برای تفسیر درست آن کافی نیست. اگر دو طرف با فرض‌های متفاوت دربارۀ وضعیت گفت‌وگو وارد \lr{Handshake} شوند، ممکن است پس از برقراری \lr{TLS} پاسخی معتبر به درخواست نادرست نسبت داده شود. نویسندگان اثر عملی این اختلاف را در \lr{HTTP/1.1} نشان داده‌اند و با مقایسۀ پروتکل‌ها توضیح داده‌اند که چرا پیامد در همۀ آن‌ها یکسان نیست. نتیجۀ طراحی این است که شیوۀ برقراری کانال و وضعیت لایۀ کاربرد مورد انتظار دو طرف باید با یکدیگر سازگار باشند.
+
+\Field{نوع ارزیابی} تحلیلی و تجربی. در بخش تحلیلی، مشخصات پروتکل‌ها و ترتیب پیام‌ها مقایسه شد. بخش تجربی شامل آزمایش روی نرم‌افزارهای واقعی و اندازه‌گیری سرویس‌های \lr{IPv4} عمومی در پنج پروتکل بود. (بخش‌های \secnum{۳.۳}، ۴ و ۶)
+
+\Field{بستر، ابزارها و تجهیزات} محیط آزمون شامل پیاده‌سازی‌هایی مانند \lr{Apache HTTP Server} و \lr{CUPS} بود. نویسندگان برای انتخاب بخشی از پورت‌های مطالعۀ \lr{HTTP} از \lr{Shodan}، برای شناسایی پاسخ‌گویی \lr{TCP} از \href{https://www.usenix.org/conference/usenixsecurity13/technical-sessions/paper/durumeric}{\lr{ZMap}} و برای آزمون پاسخ لایۀ کاربرد از \lr{ZGrab2} استفاده کردند. مشخصات سخت‌افزار در مقاله گزارش نشده است. (بخش‌های ۴ و ۶، مراجع ۲۷ و ۲۸)
+
+\Field{بار کاری} تبادل‌های کنترل‌شدۀ پیام در لایۀ کاربرد در آزمون نرم‌افزار و پیام‌های استاندارد بررسی پشتیبانی از \lr{TLS} در اندازه‌گیری اینترنتی به کار رفتند. (بخش‌های ۴ و ۶)
+
+\Field{نگارش مراجع} شماره‌گذاری پیوسته است و میزان تکمیل اطلاعات کتاب‌شناختی تفاوت دارد. برای نمونه، مدخل ۳۸ نام رویداد \href{https://link.springer.com/book/10.1007/978-3-319-66399-9}{\lr{ESORICS 2017}} را درج نکرده و ۱۷ مدخل وب فقط تاریخ دسترسی دارند. جدول زیر بر اساس فهرست ۷۴ مدخل مقاله تنظیم شده است.
+
+\smallskip
+\noindent\begin{minipage}{\linewidth}
+\setlength{\parskip}{0pt}
+\hrule
+\vspace{2pt}
+\ReferenceRow{\textbf{نوع یا بازۀ مرجع}}{\textbf{تعداد}}{\textbf{سهم از کل}}
+\vspace{2pt}
+\hrule height 0.4pt
+\vspace{2pt}
+\ReferenceRow{کل مراجع}{۷۴}{\FicheNumber{۱۰۰٪}}
+\ReferenceRow{مقالۀ ژورنالی}{۰}{\FicheNumber{۰٪}}
+\ReferenceRow{مقاله یا ارائۀ کنفرانسی}{۱۳}{\FicheNumber{۱۷٫۵۷٪}}
+\ReferenceRow{مقالۀ کارگاهی}{۱}{\FicheNumber{۱٫۳۵٪}}
+\ReferenceRow{کتاب}{۱}{\FicheNumber{۱٫۳۵٪}}
+\ReferenceRow{گزارش فنی یا اطلاعیۀ امنیتی}{۳}{\FicheNumber{۴٫۰۵٪}}
+\ReferenceRow{پایان‌نامه}{۰}{\FicheNumber{۰٪}}
+\ReferenceRow{منبع وب (ردیف \lr{HTML} فرم)}{۲۱}{\FicheNumber{۲۸٫۳۸٪}}
+\ReferenceRow{سند \lr{RFC} یا \lr{Internet-Draft}}{۳۵}{\FicheNumber{۴۷٫۳۰٪}}
+\ReferenceRow{سال انتشار تأییدشده از ۲۰۲۱ تا ۲۰۲۶}{۵}{\FicheNumber{۶٫۷۶٪}}
+\ReferenceRow{سال انتشار تأییدشده از ۲۰۱۶ تا ۲۰۲۶}{۱۳}{\FicheNumber{۱۷٫۵۷٪}}
+\vspace{2pt}
+\hrule
+\end{minipage}\par
+
+\Field{مبنای شمارش} نوع اثر مبنای دسته‌بندی است. بازه‌های زمانی شامل هر دو سال ابتدا و انتها هستند و مخرج هر دو درصد ۷۴ است. مدخل‌های ۴۳ تا ۴۵ در سال ۲۰۱۹ و مدخل ۴۶ در سال ۲۰۲۱ منتشر شده‌اند. شمار دو بازه تنها با سال‌های درج‌شده در فهرست مقاله به‌ترتیب ۴ و ۹ است. (فهرست مراجع مقاله و \href{https://portswigger.net/research/james-kettle}{ناشر مدخل‌های ۴۳ تا ۴۶})
+
+\Field{دلیل انتخاب} مقاله برای تمرین تعیین شده است. ارزش آموزشی آن در این است که با نمونه‌ای واقعی نشان می‌دهد چرا ارزیابی امنیت شبکه باید تعامل لایه‌ها و وضعیت پروتکل لایۀ کاربرد را هم پوشش دهد.
+
+\end{document}

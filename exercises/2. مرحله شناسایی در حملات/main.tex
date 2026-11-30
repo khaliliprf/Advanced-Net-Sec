@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+% Older bidi table code calls this tagging hook even in untagged output.
+\providecommand{\UseMathForPositioningText}{}
+
+\AssignmentNumber{۲}
+\DocumentTitle{تمرین شمارۀ ۲ ـ مرحلۀ شناسایی حملات سایبری}
+\AssignmentDate{}
+\hypersetup{pdftitle={تمرین ۲ ـ مرحلۀ شناسایی حملات سایبری},pdfauthor={\studentname}}
+
+\begin{document}
+\hypersetup{pageanchor=false}
+\MakeAssignmentCover
+\hypersetup{pageanchor=true}
+
+\input{exercises/2. مرحله شناسایی در حملات/solutions/a}
+
+\clearpage
+\section*{ب) فعالیت‌های شناسایی}
+\input{exercises/2. مرحله شناسایی در حملات/solutions/b-04}
+
+\begin{thebibliography}{9}
+  \bibitem{messier}
+  \lr{Ric Messier}, \lr{\textit{CEH v10 Certified Ethical Hacker Study Guide}},
+  \lr{John Wiley \& Sons}، ۲۰۱۹، فصل‌های ۴ تا ۶.
+  \href{https://doi.org/10.1002/9781119533245}{\lr{DOI: 10.1002/9781119533245}}.
+
+  \bibitem{netbios}
+  \lr{NetBIOS Working Group}،
+  \href{https://www.rfc-editor.org/rfc/rfc1002.html#section-4.2.18}
+    {\lr{\textit{Protocol Standard for a NetBIOS Service on a TCP/UDP Transport: Detailed Specifications}}},
+  \lr{RFC 1002}، ۱۹۸۷، بخش \secnum{۴.۲.۱۸}.
+
+  \bibitem{snmp-mib}
+  \lr{R. Presuhn (Ed.)}،
+  \href{https://www.rfc-editor.org/rfc/rfc3418.html#section-4}
+    {\lr{\textit{Management Information Base (MIB) for the Simple Network Management Protocol (SNMP)}}},
+  \lr{RFC 3418}، ۲۰۰۲، بخش ۴.
+
+  \bibitem{interfaces-mib}
+  \lr{K. McCloghrie and F. Kastenholz}،
+  \href{https://www.rfc-editor.org/rfc/rfc2863.html#section-6}
+    {\lr{\textit{The Interfaces Group MIB}}},
+  \lr{RFC 2863}، ۲۰۰۰، بخش ۶.
+\end{thebibliography}
+\end{document}

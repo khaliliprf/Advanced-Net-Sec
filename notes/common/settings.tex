@@ -1,0 +1,20 @@
+% Shared typesetting settings for the study booklets. Build from the project root.
+\RequirePackage{array}[=2024-06-01]
+\input{tex/preamble}
+% Keep hierarchical counters in logical left-to-right order with localized digits.
+\renewcommand{\thesection}{\texorpdfstring{\secnum{\arabic{chapter}.\arabic{section}}}{\arabic{chapter}.\arabic{section}}}
+\renewcommand{\thesubsection}{\texorpdfstring{\secnum{\arabic{chapter}.\arabic{section}.\arabic{subsection}}}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}}
+\renewcommand{\thesubsubsection}{\texorpdfstring{\secnum{\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}}{\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}}
+\counterwithin*{equation}{section}
+\renewcommand{\theHequation}{\arabic{chapter}.\arabic{section}.\arabic{equation}}
+\renewcommand{\theequation}{\texorpdfstring{\secnum{\theHequation}}{\theHequation}}
+\renewcommand{\thefigure}{\texorpdfstring{\secnum{\arabic{chapter}.\arabic{figure}}}{\arabic{chapter}.\arabic{figure}}}
+\renewcommand{\thetable}{\texorpdfstring{\secnum{\arabic{chapter}.\arabic{table}}}{\arabic{chapter}.\arabic{table}}}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.5em}
+\renewcommand{\@tocrmarg}{3.5em}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{secnumdepth}{3}

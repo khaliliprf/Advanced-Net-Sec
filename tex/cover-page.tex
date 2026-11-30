@@ -1,0 +1,60 @@
+% !TeX root = ../setup-check.tex
+% Shared title page for assignments, reports, and study notes.
+% Set \AssignmentNumber or \DocumentTitle, and \AssignmentDate in each main document.
+
+\newcommand{\AssignmentNumber}[1]{\gdef\assignmentnumber{#1}}
+\newcommand{\AssignmentDate}[1]{\gdef\assignmentdate{#1}}
+
+\newcommand{\assignmentnumber}{---}
+\newcommand{\documenttitle}{تمرین شماره \assignmentnumber}
+\newcommand{\DocumentTitle}[1]{\gdef\documenttitle{#1}}
+\newcommand{\assignmentdate}{---}
+
+% Stable course metadata
+\newcommand{\universityname}{دانشگاه صنعتی امیرکبیر}
+\newcommand{\universityalias}{پلی‌تکنیک تهران}
+\newcommand{\facultyname}{دانشکده مهندسی کامپیوتر}
+\newcommand{\coursename}{امنیت شبکه پیشرفته}
+\newcommand{\studentname}{محمد خلیلی اصل}
+\newcommand{\instructorname}{دکتر سیاوش خرسندی}
+
+\newcommand{\MakeAssignmentCover}{%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \linespread{1}\selectfont
+
+    \vspace*{0mm}
+    \includegraphics[width=44mm]{config/aut-logo-black.png}\par
+    \vspace{3mm}
+
+    {\Large\bfseries \universityname\par}
+    \vspace{1mm}
+    {\large (\universityalias)\par}
+    \vspace{1mm}
+    {\large \strut\facultyname\par}
+
+    \vspace{8mm}
+    {\Large\bfseries درس \coursename\par}
+
+    \vspace{12mm}
+    {\large عنوان\par}
+    \vspace{2mm}
+    {\LARGE\bfseries \documenttitle\par}
+
+    \vspace{10mm}
+    {\large تهیه‌کننده\par}
+    \vspace{2mm}
+    {\Large\bfseries \studentname\par}
+
+    \vspace{10mm}
+    {\large استاد درس\par}
+    \vspace{2mm}
+    {\Large\bfseries \strut\instructorname\par}
+
+    \vspace{10mm}
+    {\Large \assignmentdate\par}
+    \vfill
+  \end{titlepage}
+  \setcounter{page}{1}%
+}

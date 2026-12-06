@@ -1,0 +1,66 @@
+% !TeX program = xelatex
+\documentclass[12pt]{article}
+\PassOptionsToPackage{landscape}{geometry}
+\PassOptionsToPackage{hypertexnames=false}{hyperref}
+\input{tex/preamble}
+\geometry{hmargin=20mm,vmargin=11mm}
+
+\AssignmentNumber{۳}
+\DocumentTitle{احراز هویت ناشناس و قابل ابطال در شبکه‌های صنعتی با \lr{Blockchain}}
+\AssignmentDate{}
+
+\definecolor{slideInk}{HTML}{173040}
+\definecolor{slideAccent}{HTML}{17665E}
+\definecolor{slideTint}{HTML}{EDF6F4}
+
+\begin{document}
+\MakeAssignmentCover
+
+{\color{slideInk}\fontsize{32}{39}\selectfont\bfseries
+معماری احراز هویت میان دو دامنه\par}
+\vspace{2mm}
+{\color{slideAccent}\rule{\linewidth}{0.8pt}\par}
+
+{\fontsize{21}{29}\selectfont
+مدیر هر دامنه عضویت دستگاه‌ها را اداره می‌کند و \lr{Edge Server}
+دامنهٔ مقصد اعتبار امضا را بررسی می‌کند.\par}
+
+\vfill
+\begin{center}
+\begin{tikzpicture}[
+  role/.style={draw=slideInk, fill=white, text=slideInk, line width=0.8pt,
+    minimum width=49mm, minimum height=11mm, font=\Large},
+  connection/.style={draw=slideInk, line width=0.9pt},
+  shared/.style={draw=slideAccent, line width=1pt}
+]
+  \fill[slideTint, rounded corners=3pt] (4.0,-0.65) rectangle (10.4,5.75);
+  \fill[slideTint, rounded corners=3pt] (-10.4,-0.65) rectangle (-4.0,5.75);
+  \node[font=\LARGE\bfseries,text=slideInk] at (7.2,5.05) {\rl{دامنهٔ الف}};
+  \node[font=\LARGE\bfseries,text=slideInk] at (-7.2,5.05) {\rl{دامنهٔ ب}};
+  \node[role] (manager-a) at (7.2,3.8) {\rl{مدیر دامنه}};
+  \node[role] (manager-b) at (-7.2,3.8) {\rl{مدیر دامنه}};
+  \node[role] (edge-a) at (7.2,1.95) {\lr{Edge Server}};
+  \node[role] (edge-b) at (-7.2,1.95) {\lr{Edge Server}};
+  \node[role] (device-a) at (7.2,0.2) {\rl{دستگاه صنعتی}};
+  \node[role] (device-b) at (-7.2,0.2) {\rl{دستگاه صنعتی}};
+  \node[role, draw=slideAccent, text=slideAccent, font=\Large\bfseries]
+    (ledger) at (0,3.8) {\lr{Blockchain}};
+  \draw[shared] (manager-a.west) -- (ledger.east);
+  \draw[shared] (manager-b.east) -- (ledger.west);
+  \draw[connection] (edge-a.south) -- (device-a.north);
+  \draw[connection] (edge-b.south) -- (device-b.north);
+  \draw[shared, ->] (edge-b.east) -| (ledger.south);
+  \draw[connection, ->] (device-a.west) -- (0,0.2) |- (edge-b.east);
+  \node[font=\large,text=slideInk,fill=white,inner sep=3pt] at (2.05,0.2)
+    {\rl{امضای گروهی}};
+  \node[font=\large,text=slideAccent,anchor=west] at (0.25,2.85)
+    {\rl{خواندن وضعیت عضویت}};
+\end{tikzpicture}
+\end{center}
+\vfill
+
+{\large
+برگرفته از شکل ۲ و بخش‌های \lr{III-A} و \lr{V-B} مقالهٔ
+\href{https://doi.org/10.1109/TIFS.2024.3523198}{\lr{Zeng et al. (2025)}}.\par}
+
+\end{document}

@@ -1,0 +1,53 @@
+\exercise{۱ ـ استخراج پیام از متن پوششی}
+
+لرد پیتر متن پوششی و کلید زیر را در اختیار دارد. باید پیام پنهان را استخراج و امنیت روش
+را با افشای الگوریتم یا کلید بررسی کرد. فاصله‌های بین گروه‌های ارقام فقط برای خوانایی‌اند
+\cite{assignment}.
+\begin{latin}
+\small
+\noindent I thought to see the fairies in the fields, but I saw only the evil elephants
+with their black backs. Woe! how that sight awed me! The elves danced all around and about
+while I heard voices calling clearly. Ah! how I tried to see-throw off the ugly cloud-but
+no blind eye of a mortal was permitted to spy them. So then came minstrels, having gold
+trumpets, harps and drums. These played very loudly beside me, breaking that spell.
+So the dream vanished, whereat I thanked Heaven. I shed many tears before the thin moon
+rose up, frail and faint as a sickle of straw. Now though the Enchanter gnash his teeth
+vainly, yet shall he return as the Spring returns. Oh, wretched man! Hell gapes, Erebus
+now lies open. The mouths of Death wait on thy end.\par
+\smallskip
+\noindent\texttt{7876565434321123434565678788 7876565434321123434565678788 78765654433211234}\par
+\end{latin}
+
+\subsection*{الف) استخراج پیام}
+فقط حروف انگلیسی را به ترتیب خواندن متن نگه می‌داریم و فاصله‌ها، نشانه‌گذاری و شکست سطرها را حذف
+می‌کنیم. بدین ترتیب، ۵۸۴ حرف به ۷۳ بلوک پیاپیِ هشت‌حرفی تقسیم می‌شود. کلید نیز ۷۳ رقم دارد.
+اگر \(B_i\) بلوک شمارۀ \(i\) و \(k_i\) رقم متناظر کلید باشد، حرف شمارۀ \(k_i\) را از سمت چپ
+بلوک \(B_i\) برمی‌داریم. چند گام اول در جدول زیر آمده است.
+
+\begin{latin}
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Block & \texttt{ITHOUGHT} & \texttt{TOSEETHE} & \texttt{FAIRIESI} & \texttt{NTHEFIEL} \\
+Key index & 7 & 8 & 7 & 6 \\
+Letter & H & E & S & I \\
+\bottomrule
+\end{tabular}
+\end{latin}
+
+نتیجۀ استخراج از هر ۷۳ بلوک، پس از افزودن فاصله و نشانه‌گذاری، چنین است \cite{sayers}.
+\begin{latin}
+\noindent\textit{He sitteth between the cherubims. The isles may be glad thereof, as the rivers in the south.}
+\end{latin}
+
+\subsection*{ب) الگوریتم عمومی و کلید محرمانه}
+برای ۷۳ رقم مستقل و یکنواخت، حداکثر \(8^{73}=2^{219}\) دنبالۀ انتخاب داریم. این عدد اندازۀ
+فضای فرضی کلید است. کلید صورت تمرین الگو دارد و ۲۸ رقم اول آن عیناً در ۲۸ رقم بعدی تکرار شده‌اند.
+اگر الگوی تکرار را بدانیم، تعداد دنباله‌های نامزد کاهش می‌یابد. همچنین
+هر حرف پیام باید در بلوک متناظر دیده شود. ساختار زبان انگلیسی هم برای ارزیابی گزینه‌های استخراج
+به کار می‌آید. امنیت عملی به شیوۀ تولید کلید و میزان اطلاعات دربارۀ متن بستگی دارد.
+
+\subsection*{ج) کلید افشاشده و الگوریتم نامعلوم}
+بازۀ ۱ تا ۸ در رقم‌های کلید، همراه با نسبت ۸ به ۱ میان شمار حروف متن و طول کلید، انتخاب
+یک حرف از هر هشت حرف را به فرضیه‌ای طبیعی تبدیل می‌کند. خوانا بودن خروجی نیز این فرضیه را در
+این نمونه تأیید می‌کند. بنابراین پنهان‌بودن قاعدۀ استخراج برای این پیام محرمانگی قابل اتکا ایجاد نمی‌کند.

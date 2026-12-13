@@ -1,0 +1,1 @@
+ClassroomSensor firmware fixture v1.0.0

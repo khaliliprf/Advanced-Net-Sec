@@ -1,0 +1,167 @@
+% !TeX program = xelatex
+\documentclass[12pt]{article}
+\input{tex/preamble}
+\geometry{paperwidth=256mm,paperheight=144mm,margin=5mm}
+\pagestyle{empty}
+\definecolor{ink}{HTML}{112E40}
+\definecolor{teal}{HTML}{06675E}
+\definecolor{lightteal}{HTML}{DCF0EA}
+\definecolor{mist}{HTML}{F1F4F4}
+\definecolor{quiet}{HTML}{415A65}
+\definecolor{rust}{HTML}{97441F}
+\newfontfamily\SlideNumberFont[Path=C:/Windows/Fonts/]{arial.ttf}
+\newcommand{\decimalnum}[1]{\mbox{\beginL{\SlideNumberFont #1}\endL}}
+\hypersetup{pdftitle={احراز اصالت میان‌افزار با DIDAuth-IoTFW},pdfauthor={محمد خلیلی اصل},pdfpagemode=FullScreen}
+\newenvironment{canvas}{\noindent\begin{LTR}\begin{tikzpicture}[remember picture,overlay,shift={(current page.north west)},x=1mm,y=-1mm]}{\end{tikzpicture}\end{LTR}\null\newpage}
+\newcommand{\puttext}[6]{\node[anchor=north west,inner sep=0pt,outer sep=0pt,text=#5] at (#1,#2) {\parbox[t]{#3mm}{\begin{RTL}\raggedleft\fontsize{#4}{\fpeval{#4*1.25}}\selectfont #6\par\end{RTL}}};}
+\newcommand{\topline}[2]{\puttext{12}{7}{232}{12}{teal}{\textbf{#1}}\puttext{12}{18}{232}{25}{ink}{\textbf{#2}}\draw[lightteal,line width=1.1pt] (12,35)--(244,35);}
+\newcommand{\footer}[2]{\draw[quiet!32] (12,129)--(244,129);\puttext{37}{132}{207}{10.5}{quiet}{#2}\puttext{12}{132}{15}{11}{teal}{\textbf{#1}}}
+\newcommand{\field}[5]{\puttext{#1}{#2}{#3}{18}{teal}{\textbf{#4}}\puttext{#1}{\fpeval{#2+13}}{#3}{17}{ink}{#5}}
+\newcommand{\takeaway}[1]{\fill[lightteal] (12,107) rectangle (244,125);\puttext{17}{110}{222}{16}{ink}{\textbf{#1}}}
+\newcommand{\lineitem}[4]{\puttext{174}{#1}{70}{19}{teal}{\textbf{#2}}\puttext{13}{#1}{154}{18}{ink}{#3}\draw[quiet!22] (13,#4)--(244,#4);}
+\newcommand{\paperloc}[1]{مأخذ: مقالۀ \lr{Wijesundara} و همکاران (۲۰۲۵)، #1.}
+\newcommand{\paperchart}[5]{\node[anchor=north west,inner sep=0pt] at (#1,#2){\includegraphics[width=#3mm,height=#4mm,keepaspectratio]{exercises/3. مقاله در مورد کاربرد زنجیره بلوکی در امنیت شبکه/translation/#5.png}};}
+\begin{document}
+% Opening (35 s). Ask whether a previously authentic update can become unsafe to install.
+\begin{canvas}
+\fill[ink] (0,0) rectangle (256,144);
+\fill[lightteal] (0,0) rectangle (67,144);
+\node at (33.5,61){\includegraphics[width=37mm]{config/aut-logo-black.png}};
+\puttext{7}{91}{52}{15}{ink}{\centering\textbf{\universityname}\\\facultyname}
+\puttext{77}{12}{164}{14}{white}{درس \coursename\hspace{3mm} / \hspace{3mm}تمرین سوم}
+\puttext{77}{32}{164}{24}{white}{\lr{\textbf{DIDAuth-IoTFW}}}
+\puttext{77}{50}{164}{31}{white}{\textbf{احراز اصالت میان‌افزار\\در دستگاه‌های خانۀ هوشمند}}
+\puttext{77}{88}{164}{15}{white}{با شناسه‌های غیرمتمرکز و اعتبارنامه‌های قابل‌راستی‌آزمایی}
+\draw[white!45] (79,107)--(241,107);
+\puttext{77}{112}{164}{16}{white}{ارائه‌دهنده: \studentname\qquad استاد درس: \instructorname}
+\puttext{77}{127}{164}{12}{white}{\lr{Wijesundara et al.}\quad / \quad\lr{Internet of Things}\quad / \quad ۲۰۲۵}
+\end{canvas}
+% Motivation and roadmap (55 s). Use the same withdrawn update to introduce the online/offline distinction later.
+\begin{canvas}
+\topline{مسئله و مسیر ارائه}{آیا یک به‌روزرسانی با امضای معتبر همیشه قابل نصب است؟}
+\puttext{22}{45}{212}{23}{ink}{یک حسگر خانگی فایل به‌روزرسانی دیروز را دوباره دریافت می‌کند. ناشر امروز اعتبارنامۀ آن نسخه را ابطال کرده است.}
+\draw[teal,line width=2pt] (237,44)--(237,74);
+\field{168}{83}{76}{۱. ناشر کیست؟}{اصالت امضا}
+\field{89}{83}{70}{۲. کدام فایل؟}{تطابق هش میان‌افزار}
+\field{13}{83}{68}{۳. هنوز معتبر است؟}{وضعیت ابطال}
+\footer{۲}{\paperloc{بخش‌های \secnum{۳.۲} و \secnum{۳.۳}}}
+\end{canvas}
+% Related work (60 s). Contrast the object being authenticated, then name what moves onto the device.
+\begin{canvas}
+\topline{پیشینۀ پژوهش}{سه رویکرد، سه موضوع متفاوت برای راستی‌آزمایی}
+\lineitem{43}{پژوهش \lr{EVOKE}، ۲۰۲۴}{ابطال اعتبارنامۀ دستگاه با حفظ حریم خصوصی}{60}
+\lineitem{65}{پژوهش \lr{Oktian}، ۲۰۲۴}{تحویل به‌روزرسانی با ثبت مانیفست روی زنجیره}{82}
+\lineitem{88}{مقالۀ حاضر، ۲۰۲۵}{پیوند اعتبارنامه با فایل و قرارداد؛ بررسی در نقطۀ نصب}{105}
+\puttext{14}{112}{229}{16}{quiet}{پرسش پژوهش: دستگاه با منابع محدود چگونه اصالت، یکپارچگی و وضعیت ابطال را کنار هم بررسی کند؟}
+\footer{۳}{\paperloc{بخش \secnum{۲.۱} و جدول ۴؛ مقایسه بر اساس گزارش نویسندگان}}
+\end{canvas}
+% Architecture (75 s). Follow the references from the device back to the publisher. Explain why IPFS alone cannot establish authorship.
+\begin{canvas}
+\topline{معماری}{چه چیزی روی زنجیره ثبت می‌شود و چه چیزی در \lr{IPFS} می‌ماند؟}
+\fill[mist] (12,41) rectangle (124,87);\fill[lightteal] (132,41) rectangle (244,87);
+\field{138}{45}{100}{قرارداد ثبت روی \lr{Arbitrum}}{پیوند شناسۀ ناشر (\lr{DID}) با سند هویت؛ ثبت صدور و ابطال اعتبارنامه}
+\field{18}{45}{100}{ذخیره‌سازی \lr{IPFS}}{سند هویت، اعتبارنامۀ امضاشده (\lr{VC}) و فایل دودویی میان‌افزار}
+\draw[->,teal,thick] (175,88)--(144,99);
+\draw[->,teal,thick] (80,88)--(108,99);
+\puttext{90}{100}{53}{19}{teal}{\centering\textbf{دروازه}}
+\puttext{90}{113}{53}{15}{ink}{\centering گردآوری و ارسال}
+\draw[->,teal,thick] (92,105)--(72,105);
+\puttext{12}{100}{55}{19}{teal}{\centering\textbf{دستگاه}}
+\puttext{12}{113}{55}{15}{ink}{\centering بررسی پیش از نصب}
+\puttext{177}{100}{67}{19}{teal}{\centering\textbf{ناشر}}
+\puttext{177}{113}{67}{15}{ink}{\centering امضای اعتبارنامه}
+\draw[->,teal,thick] (179,105)--(151,105);
+\footer{۴}{\paperloc{بخش \secnum{۳.۵} و شکل ۲}}
+\end{canvas}
+% Trust checks (75 s). Walk one credential through the three gates and describe which failure blocks installation.
+\begin{canvas}
+\topline{روش پیشنهادی}{دستگاه بر چه اساسی اجازۀ نصب می‌دهد؟}
+\lineitem{41}{امضای اعتبارنامه}{بررسی امضای \lr{Ed25519} با کلید عمومی ناشر}{59}
+\lineitem{64}{یکپارچگی فایل}{برابری هش \lr{SHA-256} فایل با هش داخل اعتبارنامه}{82}
+\lineitem{87}{قرارداد و ابطال}{تطابق نشانی قرارداد و استعلام وضعیت از همان قرارداد}{104}
+\takeaway{در حالت کامل، نصب به موفقیت همۀ بررسی‌ها وابسته است.}
+\footer{۵}{\paperloc{بخش \secnum{۳.۴} و الگوریتم ۴}}
+\end{canvas}
+% Offline boundary (55 s). Return to the withdrawn but correctly signed update from slide 2.
+\begin{canvas}
+\topline{مرز اعتماد}{با قطع ارتباط با زنجیره، چه چیزی قابل تشخیص است؟}
+\field{136}{46}{108}{دروازۀ برخط}{سند هویت را بازیابی می‌کند و آخرین وضعیت قابل‌مشاهدۀ ابطال را از قرارداد می‌پرسد.}
+\field{12}{46}{108}{دروازۀ آفلاین}{امضا را با کلید تعبیه‌شده می‌سنجد؛ از ابطال تازه یا تغییر سند هویت بی‌خبر می‌ماند.}
+\draw[quiet!28] (128,45)--(128,96);
+\takeaway{فایل دیروز هنوز ممکن است امضای معتبری داشته باشد. تشخیص ابطال به وضعیت زنجیره وابسته است.}
+\footer{۶}{\paperloc{بخش \secnum{۳.۸}، حالت کامل و حالت محدود دروازه}}
+\end{canvas}
+% Test design (65 s). Distinguish the backend timings from the end-device POST measurement.
+\begin{canvas}
+\topline{روش ارزیابی}{نویسندگان چه چیزی را اندازه گرفتند؟}
+\lineitem{42}{بستر آزمون}{دو \lr{Raspberry Pi 5} برای ناشر و دروازه؛ برد \lr{ESP32} برای دستگاه}{62}
+\lineitem{67}{تأخیر خدمات}{ثبت شناسه، صدور و ابطال؛ پنج بار مفید ۱۰۰ تا ۵۰۰ نویسه، هر اندازه ۱۰۰ بار}{89}
+\lineitem{94}{آزمون دستگاه}{۱۰۰ چرخۀ خودکار؛ زمان اتصال تا پاسخ و حافظۀ آزاد پیش و پس از بررسی}{117}
+\footer{۷}{\paperloc{بخش‌های \secnum{۳.۵}، ۴ و \secnum{۴.۱}}}
+\end{canvas}
+% Security evaluation (70 s). HTTP 200 is a transport/application response code and includes rejected credentials.
+\begin{canvas}
+\topline{نتایج امنیتی}{در ۲۰۰ آزمونِ اعتبارنامه، خطای تشخیص گزارش نشد}
+\fill[lightteal] (132,43) rectangle (244,85);\fill[mist] (12,43) rectangle (124,85);
+\puttext{137}{47}{101}{32}{teal}{\textbf{۱۰۰ معتبر}}
+\puttext{137}{68}{101}{16}{ink}{پذیرش درستِ اعتبارنامه‌های معتبر}
+\puttext{17}{47}{101}{32}{ink}{\textbf{۱۰۰ ابطال‌شده}}
+\puttext{17}{68}{101}{16}{ink}{رد درستِ اعتبارنامه‌های ابطال‌شده}
+\puttext{13}{93}{230}{17}{ink}{در آزمایشی جداگانه، جدول ۳ پنج تکرار از جعل، بازپخش و نفوذ شبیه‌سازی‌شده به دروازه را گزارش می‌کند.}
+\puttext{13}{114}{230}{15}{quiet}{کد \lr{HTTP 200} برای پاسخ‌های حاوی پیام رد نیز ثبت شده است.}
+\footer{۸}{\paperloc{بخش \secnum{۴.۲}، جدول ۳ و بخش ۵، ص.~۱۸}}
+\end{canvas}
+% Latency (75 s). Point to the rightmost blue and brown bars. Values are read from the plotted bars.
+\begin{canvas}
+\topline{نتایج کارایی}{در صدک ۹۹، ثبت شناسه و ابطال بیشترین تأخیر را دارند}
+\paperchart{10}{42}{150}{77}{latency-percentiles}
+\field{165}{44}{79}{صدک ۹۹}{ثبت شناسه حدود \decimalnum{۱٫۸} و ابطال حدود \decimalnum{۱٫۹} ثانیه طول کشیده است.}
+\puttext{165}{86}{79}{16}{quiet}{پس \decimalnum{۱٫۲} ثانیه را نمی‌توان سقف تأخیر همۀ عملیات دانست.}
+\footer{۹}{\paperloc{شکل ۵، ص.~۱۶ و نتیجه‌گیری؛ مقادیر تقریبی از روی نمودار}}
+\end{canvas}
+% Limits (60 s). A near-zero correlation does not establish a deterministic runtime.
+\begin{canvas}
+\topline{خوانش انتقادی}{شواهد تا کجا از ادعای مقاله پشتیبانی می‌کنند؟}
+\lineitem{43}{دامنۀ آزمون}{دقت ۱۰۰ درصد به همان ۲۰۰ آزمون معتبر و ابطال‌شده تعلق دارد.}{66}
+\lineitem{71}{همبستگی زمان‌ها}{متن از همبستگی زیاد می‌گوید؛ ضریب بررسی عادی و دست‌کاری‌شده در شکل ۶ تقریباً صفر است.}{96}
+\puttext{14}{104}{228}{18}{quiet}{در سناریوی نفوذ به دروازه، آزمایش گزارش‌شده بررسی مستقل در بخش پشتی را آزموده است.}
+\footer{۱۰}{\paperloc{بخش \secnum{۴.۲}، شکل ۶ و بخش ۵}}
+\end{canvas}
+% Classroom execution (90 s). Run the launcher and point to CIDs and the revocation receipt.
+\begin{canvas}
+\topline{دموی سرتاسری}{روی لپ‌تاپ، فایل با \lr{CID} می‌رسد و ابطال روی قرارداد ثبت می‌شود}
+\lineitem{42}{سرویس‌های نویسندگان}{ناشر اعتبارنامه را صادر می‌کند و \lr{Gateway} آن را بررسی می‌کند.}{62}
+\lineitem{66}{ذخیره‌سازی و زنجیره}{\lr{Kubo} فایل را با \lr{CID} بازیابی می‌کند. \lr{Anvil} رسید ابطال را برمی‌گرداند.}{87}
+\lineitem{91}{راستی‌آزمای دستگاه}{کلید ناشر، امضا، \lr{Merkle proof}، هش فایل و وضعیت ثبت و ابطال}{111}
+\puttext{14}{115}{228}{15}{teal}{اجرای زنده با اسکریپت \code{run-classroom-demo.ps1}}
+\footer{۱۱}{مأخذ: آزمایش پیاده‌سازی تمرین ۳؛ راه‌اندازی در \lr{Windows} و بدون نیاز به برد}
+\end{canvas}
+% Demo results (65 s). Compare rows 1 and 3, then show why case 2 stops at the firmware hash.
+\begin{canvas}
+\topline{نتیجۀ دموی کلاسی}{همان فایل سالم، پس از تراکنش ابطال رد شد}
+\lineitem{42}{پیش از ابطال}{فایل اصلی، امضا و هش معتبر\quad\code{ACCEPT}}{59}
+\lineitem{64}{تغییر یک بایت}{امضا معتبر، هش فایل متفاوت\quad\code{HASH\_MISMATCH}}{82}
+\lineitem{87}{بعد از ابطال}{همان فایل و امضای معتبر، وضعیت ابطال فعال\quad\code{REVOKED}}{104}
+\takeaway{نمونۀ ثبت‌شده در بلوک ۴\quad تراکنش \code{0xdc1d5a87...f0174e281b8}}
+\footer{۱۲}{مأخذ: سه اجرای مستقل روی \lr{Anvil}؛ شناسۀ کامل تراکنش در گزارش پیاده‌سازی}
+\end{canvas}
+% Conclusion (50 s). Invite the audience to answer the first slide's question before showing the take-home statement.
+\begin{canvas}
+\topline{جمع‌بندی}{فایل دیروز را چه زمانی می‌توان امروز پذیرفت؟}
+\puttext{14}{44}{228}{24}{ink}{وقتی هویت ناشر، هش فایل و اعتبار جاری مجوز نصب، هر سه تأیید شوند.}
+\puttext{14}{68}{228}{18}{teal}{\textbf{نقش زنجیره}}\puttext{14}{80}{228}{17}{ink}{نگهداری وضعیت مشترک ثبت و ابطال برای راستی‌آزماها}
+\puttext{14}{99}{228}{18}{teal}{\textbf{مسیر آینده در مقاله}}\puttext{14}{111}{228}{17}{ink}{حفاظت سخت‌افزاری از کلید دستگاه و آزمون در استقرارهای چندزنجیره‌ای}
+\footer{۱۳}{\paperloc{بخش‌های \secnum{۳.۸} و ۶}}
+\end{canvas}
+% Sources and questions (40 s). Use the primary paper for the figures and the two studies for their different scopes.
+\begin{canvas}
+\topline{منابع و پرسش‌ها}{برای پیگیری روش و مقایسه‌ها}
+\puttext{14}{41}{228}{16}{teal}{\textbf{مقالۀ اصلی و منبع شکل}}
+\puttext{14}{52}{228}{15}{ink}{\href{https://doi.org/10.1016/j.iot.2025.101788}{\lr{Wijesundara et al. (2025), DIDAuth-IoTFW, Internet of Things, 34, 101788.}}}
+\puttext{14}{68}{228}{16}{teal}{\textbf{دو مرجع برای پیشینۀ پژوهش}}
+\puttext{14}{80}{228}{14.5}{ink}{\href{https://www.usenix.org/conference/usenixsecurity24/presentation/mazzocca}{\lr{Mazzocca et al. (2024), EVOKE: Efficient Revocation of Verifiable Credentials in IoT Networks.}}}
+\puttext{14}{92}{228}{14.5}{ink}{\href{https://doi.org/10.1016/j.iot.2024.101136}{\lr{Oktian et al. (2024), Secure decentralized firmware update delivery service for Internet of Things.}}}
+\puttext{14}{112}{228}{19}{teal}{\textbf{سپاس از توجه شما. پرسش؟}}
+\footer{۱۴}{عنوان منابع به صفحۀ انتشار پیوند دارد.}
+\end{canvas}
+\end{document}

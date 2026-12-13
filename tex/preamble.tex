@@ -12,10 +12,24 @@
 % Only the regular B Nazanin file is installed; synthesize bold explicitly.
 \settextfont[Path=config/,AutoFakeBold=2,AutoFakeSlant=0.2]{B-NAZANIN.TTF}
 % B Nazanin lacks U+066A (Arabic percent), required by xepersian's digit setup.
-% Arial covers the complete required digit/punctuation set; Persian prose remains B Nazanin.
-\setdigitfont[Path=C:/Windows/Fonts/,BoldFont=arialbd.ttf,ItalicFont=ariali.ttf,BoldItalicFont=arialbi.ttf]{arial.ttf}
-\setmathdigitfont[Path=C:/Windows/Fonts/,BoldFont=arialbd.ttf,ItalicFont=ariali.ttf,BoldItalicFont=arialbi.ttf]{arial.ttf}
-\setlatintextfont{TeX Gyre Termes}
+% Arial Italic and Bold Italic omit Persian digits. Slant the full-coverage faces.
+\setdigitfont[
+  Path=config/fonts/arial/,BoldFont=arialbd.ttf,
+  ItalicFont=arial.ttf,ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFont=arialbd.ttf,BoldItalicFeatures={FakeSlant=0.2}
+]{arial.ttf}
+\setmathdigitfont[
+  Path=config/fonts/arial/,BoldFont=arialbd.ttf,
+  ItalicFont=arial.ttf,ItalicFeatures={FakeSlant=0.2},
+  BoldItalicFont=arialbd.ttf,BoldItalicFeatures={FakeSlant=0.2}
+]{arial.ttf}
+\newfontfamily\ProjectDigitFont[Path=config/fonts/arial/]{arial.ttf}
+\setlatintextfont[
+  Path=config/fonts/tex-gyre-termes/,
+  BoldFont=texgyretermes-bold.otf,
+  ItalicFont=texgyretermes-italic.otf,
+  BoldItalicFont=texgyretermes-bolditalic.otf
+]{texgyretermes-regular.otf}
 % B Nazanin does not contain the default itemize bullet and dash glyphs.
 \renewcommand{\labelitemi}{\(\bullet\)}
 \renewcommand{\labelitemii}{\(\circ\)}

@@ -1,0 +1,27 @@
+\subsection*{بند ۲ ـ پرس‌وجوی \lr{DNS} با \code{nslookup}}
+
+آزمایش ۲ ماژول \lr{Footprinting} را در ویندوز اجرا کردیم.~\cite{ceh-v8-lab}
+سرویس آزمایشی \lr{DNS} روی \code{127.0.0.1:53} به رکوردهای از پیش تعریف‌شدۀ ناحیۀ \code{hw02.test} پاسخ می‌داد. پسوند \code{.test} برای آزمایش رزرو شده است.~\cite{rfc2606}
+در هر اجرا نوع رکورد با \code{-type} انتخاب شد و نشانی سرور آزمایشی به‌صراحت در انتهای فرمان آمد. نمونۀ اجرای پرس‌وجوی نوع \code{A} در ادامه آمده است.
+
+\begin{latin}
+\noindent{\small\texttt{nslookup -timeout=2 -retry=1 -nosearch -type=A app.hw02.test. 127.0.0.1}}
+\end{latin}
+
+\begin{table}[htbp]
+  \centering
+  \caption{رکوردهای مشاهده‌شده در پاسخ سرور آزمایشی}
+  \label{tab:hw02-dns}
+  \begin{tabularx}{\linewidth}{@{}c p{.27\linewidth} X@{}}
+    \toprule
+    \textbf{نوع} & \textbf{نام پرس‌وجوشده} & \textbf{پاسخ مشاهده‌شده} \\
+    \midrule
+    \code{A}     & \code{app.hw02.test} & نشانی \code{127.0.0.11} \\
+    \code{CNAME} & \code{www.hw02.test} & نام اصلی \code{app.hw02.test} \\
+    \code{MX}    & \code{hw02.test}     & میزبان ایمیل \code{mail.hw02.test} با اولویت ۱۰ \\
+    \code{NS}    & \code{hw02.test}     & سرور نام \code{ns1.hw02.test} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+در هر چهار اجرا، \code{nslookup} سرور پاسخ‌گو را \code{ns1.hw02.test} با نشانی \code{127.0.0.1} نشان داد. داده‌های جدول~\ref{tab:hw02-dns} با رکوردهای تعریف‌شده در آزمایش منطبق بودند. نوع رکورد تعیین می‌کند پاسخ، نشانی میزبان، نام اصلی، مقصد ایمیل یا سرور نام را بیان کند.~\cite{rfc1035}

@@ -1,0 +1,43 @@
+\subsection*{بند ۱ ـ مرور آزمایش‌های \lr{Footprinting}}
+
+آزمایش‌های این بند به ماژول ۲ از \lr{CEH Lab Manual} مربوط‌اند. جدول زیر ابزار و کاربرد هر آزمایش را خلاصه می‌کند. ترتیب ردیف‌های ۳، ۴ و ۱۰ از فهرست ابزارها در مرور ماژول استنباط شده است.~\cite{ceh-v8-lab}
+
+\begin{table}[htbp]
+  \centering
+  \caption{ابزار و کاربرد ده آزمایش نخست \lr{Footprinting}}
+  \begin{tabularx}{\linewidth}{@{}c p{.30\linewidth} X@{}}
+    \toprule
+    \textbf{آزمایش} & \textbf{ابزار} & \textbf{کاربرد در آزمایش} \\
+    \midrule
+    ۱ & \code{ping} &
+    بررسی پاسخ‌گویی میزبان و اندازه‌گیری زمان رفت‌وبرگشت، با استفاده از پیام‌های \lr{ICMP}. \\
+    \addlinespace
+    ۲ & \code{nslookup} &
+    پرس‌وجوی \lr{DNS} برای بررسی رابطۀ نام دامنه و نشانی \lr{IP} و خواندن رکوردهایی مانند \code{A}، \code{CNAME} و \code{MX}. \\
+    \addlinespace
+    ۳ & \lr{AnyWho} &
+    بررسی اطلاعاتی که یک دفتر راهنمای عمومیِ افراد و کسب‌وکارها نمایش می‌دهد. \\
+    \addlinespace
+    ۴ & \lr{Spokeo} &
+    بررسی نحوۀ تجمیع داده‌های عمومی در یک سرویس جست‌وجوی افراد. \\
+    \addlinespace
+    ۵ & \lr{SmartWhois} &
+    بررسی داده‌های ثبت دامنه یا اطلاعات تخصیص بازۀ \lr{IP} از طریق \lr{WHOIS}. \\
+    \addlinespace
+    ۶ & \lr{Path Analyzer Pro} &
+    بررسی مسیر شبکه، گره‌های پاسخ‌گو در طول مسیر و تأخیر مشاهده‌شده. \\
+    \addlinespace
+    ۷ & \lr{eMailTrackerPro} &
+    تحلیل سرآیند ایمیل برای بررسی مسیر ارسال پیام و سرنخ‌های مربوط به منشأ آن. \\
+    \addlinespace
+    ۸ & \lr{Firebug} &
+    بازرسی ساختار صفحه و درخواست‌ها و پاسخ‌های \lr{HTTP} با ابزار توسعۀ مرورگر. \\
+    \addlinespace
+    ۹ & \lr{HTTrack Web Site Copier} &
+    تهیۀ نسخه‌ای از صفحات و فایل‌های وب برای بررسی ساختار وب‌سایت در حالت آفلاین. \\
+    \addlinespace
+    ۱۰ & \lr{Web Data Extractor} &
+    استخراج و دسته‌بندی داده‌های منتشرشده در صفحات وب، مانند پیوندها و اطلاعات تماس سازمانی. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

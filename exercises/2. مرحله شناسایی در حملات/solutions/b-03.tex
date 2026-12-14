@@ -1,0 +1,35 @@
+\subsection*{بند ۳ ـ مقایسۀ دو پورت \lr{TCP} با \lr{Nmap}}
+
+مقایسۀ وضعیت پورت‌ها از آزمایش ۶ ماژول \lr{Scanning} در یک محیط کنترل‌شده انجام شد.~\cite{ceh-v8-lab}
+از \lr{Nmap} نسخۀ \code{7.98} در \lr{Ubuntu} روی \lr{Windows Subsystem for Linux (WSL)} استفاده کردیم. هر دو پورت فقط روی \lr{IPv4 loopback} قرار داشتند. برنامۀ آزمایشی روی \code{38080/tcp} در حالت شنود بود و \code{38081/tcp} را بدون شروع شنود رزرو کرد.
+
+\begin{latin}
+\noindent\texttt{nmap -n -Pn -sT --reason -p 38080,38081 127.0.0.1}
+\end{latin}
+
+گزینۀ \code{-sT} اتصال معمول \lr{TCP} را امتحان می‌کند. با \code{-Pn}، چون نشانی میزبان از پیش مشخص بود، مرحلۀ جداگانۀ کشف میزبان رد شد.~\cite{nmap-guide}
+
+\begin{table}[htbp]
+  \centering
+  \caption{وضعیت مشاهده‌شدۀ دو پورت آزمایشی}
+  \label{tab:hw02-nmap}
+  \begin{tabularx}{\linewidth}{@{}p{.17\linewidth}p{.17\linewidth}p{.22\linewidth}X@{}}
+    \toprule
+    \textbf{پورت} & \textbf{وضعیت} & \textbf{دلیل گزارش‌شده} & \textbf{تفسیر} \\
+    \midrule
+    \code{38080/tcp} & \code{open}   & \code{syn-ack}      & اتصال به شنونده برقرار شد. \\
+    \code{38081/tcp} & \code{closed} & \code{conn-refused} & سیستم تلاش برای اتصال را رد کرد. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+نتایج جدول~\ref{tab:hw02-nmap} با وضعیت دو پورت در زمان اجرا منطبق بود. در هر دو ردیف، مقدار ستون \code{SERVICE} برابر \code{unknown} بود. معیار این آزمایش، امکان برقراری اتصال \lr{TCP} روی دو پورت مشخص بود.
+
+شکل~\ref{fig:hw02-practical} خروجی اجراهای بندهای ۲ و ۳ را به‌همراه شمارۀ دانشجویی و نوار وظیفۀ ویندوز نشان می‌دهد.
+
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth]{exercises/2. مرحله شناسایی در حملات/evidence/hw02-b02-b03-desktop.png}
+  \caption{نمای نمایشگر ویندوز هنگام نمایش نتایج \code{nslookup} و \lr{Nmap}}
+  \label{fig:hw02-practical}
+\end{figure}
